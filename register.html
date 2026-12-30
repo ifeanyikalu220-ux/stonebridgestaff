@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b33">
+<meta name="description" content="Join Stonebridge Staff as a job seeker or employer.">
+
+<title>Create Account | Stonebridge Staff</title>
+
+<style>
+:root {
+  --navy:#071b33;
+  --dark:#041326;
+  --blue:#2563eb;
+  --sky:#60a5fa;
+  --text:#26354b;
+  --muted:#64748b;
+  --light:#f5f8ff;
+  --line:#e2e8f0;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:var(--light);
+  line-height:1.6;
+}
+
+a {
+  text-decoration:none;
+}
+
+button,input {
+  font:inherit;
+}
+
+.container {
+  width:min(1120px,90%);
+  margin:auto;
+}
+
+/* HEADER */
+
+header {
+  background:white;
+  border-bottom:1px solid var(--line);
+}
+
+.header-inner {
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.logo {
+  color:var(--navy);
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:-.8px;
+}
+
+.logo span {
+  color:var(--blue);
+}
+
+.back-link {
+  color:var(--blue);
+  font-weight:700;
+  font-size:14px;
+}
+
+/* HERO */
+
+.hero {
+  background:
+    radial-gradient(circle at 85% 20%,#1d4e91,transparent 40%),
+    linear-gradient(135deg,#041326,#102f5d);
+  color:white;
+  text-align:center;
+  padding:75px 20px 115px;
+}
+
+.badge {
+  display:inline-block;
+  border:1px solid rgba(147,197,253,.4);
+  color:#b9d5ff;
+  border-radius:30px;
+  padding:9px 17px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.hero h1 {
+  font-size:clamp(35px,6vw,58px);
+  line-height:1.15;
+  margin:25px auto;
+  max-width:750px;
+}
+
+.hero h1 span {
+  color:#78acff;
+}
+
+.hero p {
+  max-width:600px;
+  margin:auto;
+  color:#cbdcf2;
+}
+
+/* REGISTRATION */
+
+.registration {
+  position:relative;
+  margin-top:-65px;
+  padding-bottom:85px;
+}
+
+.registration-box {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:38px;
+  max-width:720px;
+  margin:auto;
+  box-shadow:0 20px 50px rgba(7,27,51,.12);
+}
+
+.registration-box h2 {
+  color:var(--navy);
+  text-align:center;
+  font-size:29px;
+  margin:0 0 10px;
+}
+
+.intro {
+  color:var(--muted);
+  text-align:center;
+  margin-bottom:30px;
+}
+
+/* ACCOUNT TYPES */
+
+.account-types {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin-bottom:30px;
+}
+
+.account-card {
+  background:white;
+  border:2px solid var(--line);
+  border-radius:14px;
+  padding:24px 16px;
+  text-align:center;
+  cursor:pointer;
+  color:var(--navy);
+  transition:.2s;
+}
+
+.account-card:hover {
+  border-color:var(--sky);
+}
+
+.account-card.active {
+  border-color:var(--blue);
+  background:#eff6ff;
+}
+
+.account-icon {
+  font-size:34px;
+  margin-bottom:10px;
+}
+
+.account-card strong {
+  display:block;
+  font-size:18px;
+}
+
+.account-card small {
+  display:block;
+  color:var(--muted);
+  margin-top:8px;
+  font-size:12px;
+}
+
+/* FORM */
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.field {
+  margin-bottom:20px;
+}
+
+.field label {
+  display:block;
+  color:var(--navy);
+  font-weight:700;
+  font-size:14px;
+  margin-bottom:8px;
+}
+
+.field input {
+  width:100%;
+  min-height:50px;
+  padding:13px;
+  border:1px solid #d7e0eb;
+  border-radius:9px;
+  background:white;
+  color:var(--navy);
+}
+
+.field input:focus {
+  outline:2px solid var(--sky);
+  border-color:var(--blue);
+}
+
+.checkbox-row {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  font-size:13px;
+  margin:12px 0 22px;
+}
+
+.checkbox-row input {
+  margin-top:5px;
+  accent-color:var(--blue);
+}
+
+.submit-btn {
+  width:100%;
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:16px;
+  border-radius:10px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.submit-btn:disabled {
+  background:#94a3b8;
+  cursor:not-allowed;
+}
+
+.login-text {
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
+  margin-top:25px;
+}
+
+.notice {
+  background:#eff6ff;
+  color:#24436c;
+  padding:17px;
+  border-radius:10px;
+  margin-top:25px;
+  font-size:13px;
+}
+
+/* FOOTER */
+
+footer {
+  background:var(--dark);
+  color:#b9c8da;
+  padding:35px 20px;
+  text-align:center;
+}
+
+footer strong {
+  color:white;
+}
+
+footer a {
+  color:#9fc2ff;
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+  .header-inner {
+    min-height:70px;
+  }
+
+  .logo {
+    font-size:16px;
+  }
+
+  .hero {
+    padding:65px 20px 105px;
+  }
+
+  .registration-box {
+    padding:26px 20px;
+  }
+
+  .account-types,
+  .form-grid {
+    grid-template-columns:1fr;
+  }
+
+  .account-card {
+    padding:20px;
+  }
+}
+
+@media(max-width:360px) {
+  .logo {
+    font-size:14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container header-inner">
+
+    <a class="logo" href="index.html">
+      STONEBRIDGE <span>STAFF</span>
+    </a>
+
+    <a class="back-link" href="index.html">
+      Back to Home
+    </a>
+
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+
+  <div class="badge">
+    JOIN OUR GLOBAL PLATFORM
+  </div>
+
+  <h1>
+    Your Journey Starts
+    <span>Here.</span>
+  </h1>
+
+  <p>
+    Join Stonebridge Staff as a professional
+    seeking opportunities or an employer
+    looking to build an exceptional team.
+  </p>
+
+</section>
+
+<section class="registration">
+
+  <div class="container">
+
+    <div class="registration-box">
+
+      <h2>Create Your Account</h2>
+
+      <p class="intro">
+        Choose how you would like to join Stonebridge Staff.
+      </p>
+
+      <div class="account-types">
+
+        <button
+          class="account-card active"
+          id="candidate-option"
+          type="button"
+          aria-pressed="true">
+
+          <div class="account-icon">👤</div>
+
+          <strong>Job Seeker</strong>
+
+          <small>
+            Discover opportunities and build your professional profile.
+          </small>
+
+        </button>
+
+        <button
+          class="account-card"
+          id="employer-option"
+          type="button"
+          aria-pressed="false">
+
+          <div class="account-icon">🏢</div>
+
+          <strong>Employer</strong>
+
+          <small>
+            Discover talent and manage your recruitment needs.
+          </small>
+
+        </button>
+
+      </div>
+
+      <form id="registration-form">
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="full-name">Full Name</label>
+            <input
+              type="text"
+              id="full-name"
+              autocomplete="name"
+              maxlength="100"
+              required>
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              autocomplete="email"
+              required>
+          </div>
+
+        </div>
+
+        <div class="field" id="company-field" hidden>
+          <label for="company-name">Company Name</label>
+          <input
+            type="text"
+            id="company-name"
+            maxlength="120">
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            autocomplete="new-password"
+            minlength="12"
+            required>
+        </div>
+
+        <div class="field">
+          <label for="confirm-password">Confirm Password</label>
+          <input
+            type="password"
+            id="confirm-password"
+            autocomplete="new-password"
+            minlength="12"
+            required>
+        </div>
+
+        <div class="checkbox-row">
+          <input
+            type="checkbox"
+            id="terms"
+            required>
+
+          <label for="terms">
+            I understand that registration will be available
+            after the secure account system is launched.
+          </label>
+        </div>
+
+        <button
+          class="submit-btn"
+          type="submit"
+          disabled>
+          Registration Coming Soon
+        </button>
+
+      </form>
+
+      <div class="notice" role="status">
+        🔐 Secure registration is under development.
+        This page does not currently create accounts
+        or collect passwords.
+      </div>
+
+      <p class="login-text">
+        Already interested in Stonebridge Staff?
+        <a href="mailto:info@stonebridgestaff.com">
+          Contact Us
+        </a>
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+
+  <strong>STONEBRIDGE STAFF</strong>
+
+  <p>Connecting Talent. Creating Opportunities.</p>
+
+  <p>
+    <a href="index.html">Home</a>
+  </p>
+
+  <p>&copy; 2026 Stonebridge Staff. All rights reserved.</p>
+
+</footer>
+
+<script>
+const candidateButton =
+  document.getElementById('candidate-option');
+
+const employerButton =
+  document.getElementById('employer-option');
+
+const companyField =
+  document.getElementById('company-field');
+
+const companyInput =
+  document.getElementById('company-name');
+
+const registrationForm =
+  document.getElementById('registration-form');
+
+function selectAccount(type) {
+  const isEmployer = type === 'employer';
+
+  candidateButton.classList.toggle(
+    'active', !isEmployer
+  );
+
+  employerButton.classList.toggle(
+    'active', isEmployer
+  );
+
+  candidateButton.setAttribute(
+    'aria-pressed', String(!isEmployer)
+  );
+
+  employerButton.setAttribute(
+    'aria-pressed', String(isEmployer)
+  );
+
+  companyField.hidden = !isEmployer;
+  companyInput.required = isEmployer;
+}
+
+candidateButton.addEventListener('click', () => {
+  selectAccount('candidate');
+});
+
+employerButton.addEventListener('click', () => {
+  selectAccount('employer');
+});
+
+registrationForm.addEventListener('submit', event => {
+  event.preventDefault();
+});
+</script>
+
+</body>
+</html>
