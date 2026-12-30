@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore international career opportunities with Stonebridge Staff.">
+<meta name="theme-color" content="#071b33">
+
+<title>Find Jobs | Stonebridge Staff</title>
+
+<style>
+:root {
+  --navy:#071b33;
+  --dark:#041326;
+  --blue:#2563eb;
+  --sky:#60a5fa;
+  --text:#26354b;
+  --muted:#64748b;
+  --light:#f5f8ff;
+  --line:#e2e8f0;
+}
+
+* {box-sizing:border-box}
+
+html {scroll-behavior:smooth}
+
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:white;
+  line-height:1.6;
+}
+
+a {text-decoration:none}
+button,input,select {font:inherit}
+
+.container {
+  width:min(1120px,90%);
+  margin:auto;
+}
+
+/* HEADER */
+
+header {
+  background:white;
+  border-bottom:1px solid var(--line);
+  position:relative;
+  z-index:10;
+}
+
+.header-inner {
+  min-height:78px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.logo {
+  color:var(--navy);
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:-.8px;
+  white-space:nowrap;
+}
+
+.logo span {color:var(--blue)}
+
+nav {
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+
+nav a {
+  color:var(--navy);
+  font-size:14px;
+  font-weight:600;
+}
+
+nav a:hover {color:var(--blue)}
+
+.nav-cta {
+  background:var(--blue);
+  color:white;
+  padding:11px 18px;
+  border-radius:9px;
+}
+
+nav .nav-cta {color:white}
+
+.menu-toggle {
+  display:none;
+  background:none;
+  border:0;
+  color:var(--navy);
+  font-size:29px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+  background:
+    radial-gradient(circle at 85% 20%,#1d4e91 0%,transparent 38%),
+    linear-gradient(135deg,#041326,#102f5d);
+  color:white;
+  padding:90px 0 115px;
+}
+
+.eyebrow {
+  display:inline-block;
+  border:1px solid rgba(147,197,253,.4);
+  color:#b9d5ff;
+  background:rgba(255,255,255,.06);
+  border-radius:50px;
+  padding:8px 16px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.hero h1 {
+  font-size:clamp(40px,6vw,68px);
+  letter-spacing:-2px;
+  line-height:1.12;
+  max-width:800px;
+  margin:25px 0;
+}
+
+.hero h1 span {color:#78acff}
+
+.hero p {
+  max-width:650px;
+  color:#cbdcf2;
+  font-size:17px;
+}
+
+/* SEARCH */
+
+.search-area {
+  margin-top:-55px;
+  position:relative;
+  z-index:2;
+}
+
+.search-box {
+  background:white;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 15px 45px rgba(7,27,51,.12);
+  border:1px solid var(--line);
+}
+
+.search-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr auto;
+  gap:12px;
+}
+
+.search-grid input,
+.search-grid select {
+  width:100%;
+  min-height:52px;
+  padding:13px;
+  border:1px solid #d7e0eb;
+  border-radius:9px;
+  background:white;
+  color:var(--navy);
+}
+
+.search-grid button {
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:13px 24px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* MAIN */
+
+.jobs-section {
+  padding:85px 0;
+  background:var(--light);
+  min-height:450px;
+}
+
+.section-title {
+  color:var(--navy);
+  font-size:clamp(28px,4vw,40px);
+  letter-spacing:-1px;
+  margin:0 0 15px;
+}
+
+.section-description {
+  color:var(--muted);
+  max-width:700px;
+}
+
+.jobs-layout {
+  display:grid;
+  grid-template-columns:270px 1fr;
+  gap:28px;
+  margin-top:40px;
+}
+
+/* FILTERS */
+
+.filters {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:25px;
+  align-self:start;
+}
+
+.filters h3 {
+  color:var(--navy);
+  margin-top:0;
+}
+
+.filter-group {
+  border-top:1px solid var(--line);
+  padding-top:20px;
+  margin-top:20px;
+}
+
+.filter-group h4 {
+  margin:0 0 15px;
+  color:var(--navy);
+}
+
+.filter-group label {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:13px 0;
+  color:var(--text);
+  font-size:14px;
+  cursor:pointer;
+}
+
+.filter-group input {
+  accent-color:var(--blue);
+  width:17px;
+  height:17px;
+}
+
+.clear-btn {
+  width:100%;
+  background:white;
+  border:1px solid var(--blue);
+  color:var(--blue);
+  padding:12px;
+  border-radius:9px;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:20px;
+}
+
+/* JOB RESULTS */
+
+.results-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:20px;
+}
+
+.results-header h3 {
+  color:var(--navy);
+  margin:0;
+}
+
+.results-header select {
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:white;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:65px 35px;
+  text-align:center;
+  box-shadow:0 12px 35px rgba(7,27,51,.04);
+}
+
+.empty-icon {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:80px;
+  height:80px;
+  border-radius:20px;
+  background:#eaf2ff;
+  color:var(--blue);
+  font-size:35px;
+  margin:0 auto 25px;
+}
+
+.empty-state h3 {
+  color:var(--navy);
+  font-size:25px;
+}
+
+.empty-state p {
+  color:var(--muted);
+  max-width:500px;
+  margin:0 auto 25px;
+}
+
+.btn {
+  display:inline-block;
+  background:var(--blue);
+  color:white;
+  padding:14px 24px;
+  border-radius:10px;
+  font-weight:700;
+}
+
+/* FUTURE NOTICE */
+
+.notice {
+  background:white;
+  padding:70px 0;
+  text-align:center;
+}
+
+.notice h2 {
+  color:var(--navy);
+  font-size:32px;
+}
+
+.notice p {
+  max-width:650px;
+  margin:auto;
+  color:var(--muted);
+}
+
+/* FOOTER */
+
+footer {
+  background:var(--dark);
+  color:#b9c8da;
+  padding:55px 0 25px;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:35px;
+}
+
+footer h3,footer h4 {color:white}
+
+footer a {
+  display:block;
+  color:#b9c8da;
+  margin:9px 0;
+  font-size:14px;
+}
+
+.copyright {
+  border-top:1px solid #25364d;
+  margin-top:35px;
+  padding-top:22px;
+  text-align:center;
+  font-size:13px;
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+  .header-inner {
+    min-height:72px;
+    flex-wrap:wrap;
+  }
+
+  .logo {font-size:17px}
+  .menu-toggle {display:block}
+
+  nav {
+    display:none;
+    width:100%;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    padding:8px 0 20px;
+  }
+
+  nav.open {display:flex}
+
+  nav a {
+    padding:13px 8px;
+    border-top:1px solid var(--line);
+  }
+
+  nav .nav-cta {
+    text-align:center;
+    margin-top:10px;
+  }
+
+  .hero {padding:70px 0 110px}
+
+  .hero h1 {
+    font-size:clamp(37px,9vw,52px);
+  }
+
+  .search-grid,
+  .jobs-layout,
+  .footer-grid {
+    grid-template-columns:1fr;
+  }
+
+  .search-box {padding:20px}
+
+  .jobs-section {padding:65px 0}
+
+  .results-header {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .empty-state {padding:45px 20px}
+}
+
+@media(max-width:390px) {
+  .logo {font-size:15px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container header-inner">
+
+    <a class="logo" href="index.html">
+      STONEBRIDGE <span>STAFF</span>
+    </a>
+
+    <button class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-menu">
+      ☰
+    </button>
+
+    <nav id="main-menu" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="jobs.html" aria-current="page">Find Jobs</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="nav-cta" href="index.html#contact">Hire Talent</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+
+    <div class="eyebrow">
+      GLOBAL JOB MARKETPLACE
+    </div>
+
+    <h1>
+      Find Your Next Opportunity.
+      <span>Anywhere in the World.</span>
+    </h1>
+
+    <p>
+      Explore international career opportunities
+      and discover remote, hybrid, and on-site
+      positions as they become available.
+    </p>
+
+  </div>
+</section>
+
+<section class="search-area">
+  <div class="container">
+
+    <form class="search-box" id="job-search-form">
+
+      <div class="search-grid">
+
+        <input
+          type="search"
+          id="job-keyword"
+          placeholder="Search job title or keyword"
+          aria-label="Search job title or keyword">
+
+        <select id="job-location" aria-label="Select location">
+          <option value="">All Locations</option>
+          <option value="remote">Remote Worldwide</option>
+          <option value="united-states">United States</option>
+          <option value="united-kingdom">United Kingdom</option>
+          <option value="canada">Canada</option>
+          <option value="europe">Europe</option>
+          <option value="africa">Africa</option>
+          <option value="asia">Asia</option>
+          <option value="other">Other Locations</option>
+        </select>
+
+        <select id="job-category" aria-label="Select category">
+          <option value="">All Categories</option>
+          <option value="technology">Technology</option>
+          <option value="administration">Administration</option>
+          <option value="customer-support">Customer Support</option>
+          <option value="marketing">Marketing</option>
+          <option value="finance">Finance</option>
+          <option value="healthcare">Healthcare</option>
+          <option value="education">Education</option>
+          <option value="other">Other Categories</option>
+        </select>
+
+        <button type="submit">Search Jobs</button>
+
+      </div>
+    </form>
+
+  </div>
+</section>
+
+<section class="jobs-section">
+  <div class="container">
+
+    <h2 class="section-title">Explore Opportunities</h2>
+
+    <p class="section-description">
+      Search and filter opportunities from employers
+      as verified vacancies become available.
+    </p>
+
+    <div class="jobs-layout">
+
+      <aside class="filters" aria-label="Job filters">
+
+        <h3>Filter Jobs</h3>
+
+        <div class="filter-group">
+          <h4>Work Arrangement</h4>
+
+          <label>
+            <input type="checkbox" name="work-type" value="remote">
+            Remote
+          </label>
+
+          <label>
+            <input type="checkbox" name="work-type" value="hybrid">
+            Hybrid
+          </label>
+
+          <label>
+            <input type="checkbox" name="work-type" value="onsite">
+            On-site
+          </label>
+        </div>
+
+        <div class="filter-group">
+          <h4>Employment Type</h4>
+
+          <label>
+            <input type="checkbox" name="employment-type" value="full-time">
+            Full-time
+          </label>
+
+          <label>
+            <input type="checkbox" name="employment-type" value="part-time">
+            Part-time
+          </label>
+
+          <label>
+            <input type="checkbox" name="employment-type" value="contract">
+            Contract
+          </label>
+
+          <label>
+            <input type="checkbox" name="employment-type" value="internship">
+            Internship
+          </label>
+        </div>
+
+        <div class="filter-group">
+          <h4>Experience Level</h4>
+
+          <label>
+            <input type="checkbox" name="experience" value="entry">
+            Entry Level
+          </label>
+
+          <label>
+            <input type="checkbox" name="experience" value="mid">
+            Mid Level
+          </label>
+
+          <label>
+            <input type="checkbox" name="experience" value="senior">
+            Senior Level
+          </label>
+        </div>
+
+        <button class="clear-btn" id="clear-filters" type="button">
+          Clear Filters
+        </button>
+
+      </aside>
+
+      <div class="results">
+
+        <div class="results-header">
+          <h3 id="results-count">0 Jobs Available</h3>
+
+          <select id="sort-jobs" aria-label="Sort jobs">
+            <option value="recent">Most Recent</option>
+            <option value="oldest">Oldest First</option>
+          </select>
+        </div>
+
+        <div class="empty-state" id="empty-state">
+
+          <div class="empty-icon" aria-hidden="true">
+            &#128188;
+          </div>
+
+          <h3>Great Opportunities Are Coming</h3>
+
+          <p>
+            There are currently no published vacancies
+            on Stonebridge Staff.
+            Please check back for future opportunities.
+          </p>
+
+          <a class="btn" href="index.html#contact">
+            Contact Stonebridge Staff
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="notice">
+  <div class="container">
+
+    <h2>Building a Smarter Job Marketplace</h2>
+
+    <p>
+      Stonebridge Staff is developing a global hiring
+      platform with plans for candidate profiles,
+      employer job posting, application tracking,
+      and AI-assisted job recommendations.
+    </p>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <h3>STONEBRIDGE STAFF</h3>
+        <p>
+          Connecting Talent.
+          Creating Opportunities.
+        </p>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="jobs.html">Find Jobs</a>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:info@stonebridgestaff.com">
+          Email Us
+        </a>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      &copy; 2026 Stonebridge Staff.
+      All rights reserved.
+    </div>
+
+  </div>
+</footer>
+
+<script>
+const menuButton = document.querySelector('.menu-toggle');
+const menu = document.querySelector('#main-menu');
+
+menuButton.addEventListener('click', () => {
+  const isOpen = menu.classList.toggle('open');
+
+  menuButton.setAttribute('aria-expanded', String(isOpen));
+  menuButton.setAttribute(
+    'aria-label',
+    isOpen ? 'Close navigation menu' : 'Open navigation menu'
+  );
+
+  menuButton.textContent = isOpen ? '✕' : '☰';
+});
+
+menu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    menu.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Open navigation menu');
+    menuButton.textContent = '☰';
+  });
+});
+
+const searchForm = document.querySelector('#job-search-form');
+const clearFilters = document.querySelector('#clear-filters');
+
+searchForm.addEventListener('submit', event => {
+  event.preventDefault();
+
+  document.querySelector('#empty-state').scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+});
+
+clearFilters.addEventListener('click', () => {
+  document.querySelector('#job-keyword').value = '';
+  document.querySelector('#job-location').value = '';
+  document.querySelector('#job-category').value = '';
+
+  document.querySelectorAll('.filters input[type="checkbox"]')
+    .forEach(input => {
+      input.checked = false;
+    });
+
+  document.querySelector('#sort-jobs').value = 'recent';
+});
+</script>
+
+</body>
+</html>
