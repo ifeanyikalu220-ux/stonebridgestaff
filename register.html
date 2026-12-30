@@ -573,5 +573,20 @@ registrationForm.addEventListener('submit', event => {
 });
 </script>
 
+<script type="module">
+import { createClient } from
+  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const supabaseUrl =
+  'https://wjwludjiyazvsbgqigsp.supabase.co';
+
+const supabaseKey =
+  'sb_publishable_vllIGSjxqd0egFfe62nhfw_7vx-8LbV';
+
+const supabase = createClient(supabaseUrl, supabaseKey);
+
+console.log('Stonebridge Staff Supabase client initialized');
+</script>
+  
 </body>
 </html>
