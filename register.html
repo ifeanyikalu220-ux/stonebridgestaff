@@ -625,5 +625,154 @@ form.addEventListener('submit', async (event) => {
   console.log('Stonebridge Staff Supabase client initialized');
 </script>
   
+<script type="module">
+import { createClient } from
+  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+// STONEBRIDGE STAFF SUPABASE CONNECTION
+
+const supabase = createClient(
+  'https://wjwludjiyazvsbgqigsp.supabase.co',
+  'sb_publishable_vllIGSjxqd0egFfe62nhfw_7vx-8LbV'
+);
+
+// ACCOUNT TYPE SELECTION
+
+const candidateButton =
+  document.getElementById('candidate-option');
+
+const employerButton =
+  document.getElementById('employer-option');
+
+const companyField =
+  document.getElementById('company-field');
+
+const companyInput =
+  document.getElementById('company-name');
+
+const registerButton =
+  document.getElementById('register-button');
+
+const registrationMessage =
+  document.getElementById('registration-message');
+
+const form =
+  document.getElementById('registration-form');
+
+let accountType = 'candidate';
+
+function selectAccount(type) {
+  accountType = type;
+
+  const isEmployer = type === 'employer';
+
+  candidateButton.classList.toggle(
+    'active', !isEmployer
+  );
+
+  employerButton.classList.toggle(
+    'active', isEmployer
+  );
+
+  candidateButton.setAttribute(
+    'aria-pressed', String(!isEmployer)
+  );
+
+  employerButton.setAttribute(
+    'aria-pressed', String(isEmployer)
+  );
+
+  companyField.hidden = !isEmployer;
+  companyInput.required = isEmployer;
+}
+
+candidateButton.addEventListener('click', () => {
+  selectAccount('candidate');
+});
+
+employerButton.addEventListener('click', () => {
+  selectAccount('employer');
+});
+
+// REGISTRATION
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  // Keep registration closed until testing.
+  if (registerButton.disabled) return;
+
+  const fullName =
+    document.getElementById('full-name').value.trim();
+
+  const email =
+    document.getElementById('email').value.trim();
+
+  const password =
+    document.getElementById('password').value;
+
+  const confirmPassword =
+    document.getElementById('confirm-password').value;
+
+  const companyName = companyInput.value.trim();
+
+  if (!form.reportValidity()) return;
+
+  if (password !== confirmPassword) {
+    registrationMessage.textContent =
+      'Passwords do not match.';
+    return;
+  }
+
+  if (password.length < 12) {
+    registrationMessage.textContent =
+      'Password must contain at least 12 characters.';
+    return;
+  }
+
+  registerButton.disabled = true;
+
+  registrationMessage.textContent =
+    'Creating your account...';
+
+  try {
+    const { data, error } =
+      await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo:
+            'https://ifeanyikalu220-ux.github.io/stonebridgestaff/register.html',
+
+          data: {
+            full_name: fullName,
+            account_type: accountType,
+            company_name:
+              accountType === 'employer'
+                ? companyName
+                : null
+          }
+        }
+      });
+
+    if (error) throw error;
+
+    registrationMessage.textContent =
+      'Please check your email for a verification link.';
+
+    form.reset();
+    selectAccount('candidate');
+
+  } catch (error) {
+    registrationMessage.textContent =
+      'Registration failed: ' + error.message;
+
+  } finally {
+    // Keep registration disabled during development.
+    registerButton.disabled = true;
+  }
+});
+    </script>
+  
 </body>
 </html>
