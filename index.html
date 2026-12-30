@@ -162,7 +162,51 @@ footer a {color:#9fc2ff}
   .grid {grid-template-columns:1fr}
   .card {padding:25px}
 }
-</style>
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #071b33;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@media (max-width: 750px) {
+  header {
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .logo {
+    font-size: 17px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 10px;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  nav a {
+    padding: 12px 5px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+               }
+  </style>
 </head>
 
 <body>
@@ -185,7 +229,6 @@ footer a {color:#9fc2ff}
   <a href="#contact">Contact</a>
 </nav>
   
-  </nav>
 </header>
 
 <main>
@@ -293,5 +336,24 @@ footer a {color:#9fc2ff}
   <p>&copy; 2026 Stonebridge Staff. All rights reserved.</p>
 </footer>
 
+<script>
+const menuButton = document.querySelector('.menu-toggle');
+const menu = document.querySelector('#main-menu');
+
+menuButton.addEventListener('click', () => {
+  const isOpen = menu.classList.toggle('open');
+
+  menuButton.setAttribute('aria-expanded', String(isOpen));
+  menuButton.textContent = isOpen ? '✕' : '☰';
+});
+
+menu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    menu.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.textContent = '☰';
+  });
+});
+    </script>
 </body>
 </html>
