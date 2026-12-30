@@ -585,7 +585,47 @@ const supabaseKey =
 
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-console.log('Stonebridge Staff Supabase client initialized');
+const registerButton =
+  document.getElementById('register-button');
+
+const registrationMessage =
+  document.getElementById('registration-message');
+
+const form =
+  document.getElementById('registration-form');
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  // Registration stays locked during setup.
+  if (registerButton.disabled) return;
+
+  const fullName =
+    document.getElementById('full-name').value.trim();
+
+  const email =
+    document.getElementById('email').value.trim();
+
+  const password =
+    document.getElementById('password').value;
+
+  const confirmPassword =
+    document.getElementById('confirm-password').value;
+
+  if (password !== confirmPassword) {
+    registrationMessage.textContent =
+      'Passwords do not match.';
+    return;
+  }
+
+  registrationMessage.textContent =
+    'Preparing registration...';
+
+  // Supabase signup will be added after
+  // our final security checks.
+});
+    
+  console.log('Stonebridge Staff Supabase client initialized');
 </script>
   
 </body>
