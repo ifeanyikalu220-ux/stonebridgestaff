@@ -3,250 +3,406 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Learn about Stonebridge Staff, our mission, values, and vision for global recruitment.">
+<meta name="description" content="Discover Stonebridge Staff's mission, values, and vision for a smarter global recruitment platform.">
+<meta name="theme-color" content="#071b33">
 
 <title>About Us | Stonebridge Staff</title>
 
 <style>
 :root {
-  --navy: #071b33;
-  --blue: #2563eb;
-  --light: #eff6ff;
-  --text: #24334a;
+  --navy:#071b33;
+  --dark:#041326;
+  --blue:#2563eb;
+  --sky:#60a5fa;
+  --text:#26354b;
+  --muted:#64748b;
+  --light:#f5f8ff;
+  --line:#e2e8f0;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
 
 body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  color: var(--text);
-  line-height: 1.7;
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:white;
+  line-height:1.7;
 }
 
-a {
-  text-decoration: none;
-}
+a {text-decoration:none}
+button {font:inherit}
 
-header {
-  background: white;
-  padding: 18px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.logo {
-  color: var(--navy);
-  font-size: 21px;
-  font-weight: 800;
-}
-
-.logo span {
-  color: var(--blue);
-}
-
-nav {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-
-nav a {
-  color: var(--navy);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-nav a:hover {
-  color: var(--blue);
-}
-
-.menu-toggle {
-  display: none;
-  background: none;
-  border: none;
-  font-size: 28px;
-  color: var(--navy);
-  cursor: pointer;
-}
-
-.hero {
-  background: linear-gradient(135deg, #071b33, #123c73);
-  color: white;
-  padding: 90px 7%;
-  text-align: center;
-}
-
-.hero h1 {
-  font-size: clamp(36px, 6vw, 60px);
-  margin: 0 0 20px;
-}
-
-.hero h1 span {
-  color: #76aaff;
-}
-
-.hero p {
-  max-width: 700px;
-  margin: auto;
-  color: #d7e5f8;
-}
-
-section {
-  padding: 75px 7%;
+a:focus-visible,button:focus-visible {
+  outline:3px solid var(--sky);
+  outline-offset:4px;
 }
 
 .container {
-  max-width: 1100px;
-  margin: auto;
+  width:min(1120px,90%);
+  margin:auto;
+}
+
+/* HEADER */
+
+header {
+  background:white;
+  border-bottom:1px solid var(--line);
+  position:relative;
+  z-index:10;
+}
+
+.header-inner {
+  min-height:78px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.logo {
+  color:var(--navy);
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:-.8px;
+  white-space:nowrap;
+}
+
+.logo span {color:var(--blue)}
+
+nav {
+  display:flex;
+  align-items:center;
+  gap:24px;
+}
+
+nav a {
+  color:var(--navy);
+  font-size:14px;
+  font-weight:600;
+}
+
+nav a:hover {color:var(--blue)}
+
+.nav-cta {
+  background:var(--blue);
+  color:white;
+  padding:11px 18px;
+  border-radius:9px;
+}
+
+nav .nav-cta {color:white}
+
+.menu-toggle {
+  display:none;
+  background:none;
+  border:0;
+  color:var(--navy);
+  font-size:29px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+  background:
+    radial-gradient(circle at 85% 20%,#1d4e91 0%,transparent 38%),
+    linear-gradient(135deg,#041326,#102f5d);
+  color:white;
+  padding:105px 0;
+  overflow:hidden;
+}
+
+.hero-content {
+  max-width:780px;
+}
+
+.eyebrow {
+  display:inline-block;
+  border:1px solid rgba(147,197,253,.4);
+  color:#b9d5ff;
+  background:rgba(255,255,255,.06);
+  border-radius:50px;
+  padding:8px 16px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.hero h1 {
+  font-size:clamp(40px,6vw,68px);
+  letter-spacing:-2px;
+  line-height:1.12;
+  margin:25px 0;
+}
+
+.hero h1 span {color:#78acff}
+
+.hero p {
+  color:#cbdcf2;
+  max-width:620px;
+  font-size:17px;
+}
+
+/* COMMON SECTIONS */
+
+section.content {
+  padding:90px 0;
+}
+
+.label {
+  color:var(--blue);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
 }
 
 .section-title {
-  color: var(--navy);
-  font-size: clamp(28px, 4vw, 38px);
-  margin-bottom: 20px;
+  color:var(--navy);
+  font-size:clamp(29px,4vw,43px);
+  line-height:1.2;
+  letter-spacing:-1.2px;
+  margin:14px 0 20px;
 }
 
-.center {
-  text-align: center;
+.description {
+  color:var(--muted);
+  max-width:760px;
 }
 
-.soft {
-  background: #f6f9fe;
+.center {text-align:center}
+
+.center .description {
+  margin-left:auto;
+  margin-right:auto;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 25px;
-  margin-top: 30px;
+.soft {background:var(--light)}
+
+/* STORY */
+
+.story-grid {
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:50px;
+  align-items:center;
+}
+
+.story-panel {
+  background:var(--navy);
+  color:white;
+  border-radius:22px;
+  padding:42px;
+}
+
+.story-panel h3 {
+  font-size:25px;
+  line-height:1.3;
+}
+
+.story-panel p {color:#cbdcf2}
+
+/* MISSION */
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px;
+  margin-top:45px;
 }
 
 .card {
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 30px;
-  box-shadow: 0 8px 28px rgba(7,27,51,.05);
+  background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:35px;
+  box-shadow:0 12px 35px rgba(7,27,51,.05);
+}
+
+.card-number {
+  color:var(--blue);
+  font-weight:900;
+  font-size:30px;
 }
 
 .card h3 {
-  color: var(--navy);
+  color:var(--navy);
+  font-size:23px;
 }
 
+.card p {color:var(--muted)}
+
+/* VALUES */
+
 .values {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 35px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px;
+  margin-top:45px;
 }
 
 .value {
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  border: 1px solid #e2e8f0;
+  padding:27px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
 }
 
 .value h3 {
-  color: var(--blue);
+  color:var(--navy);
+  font-size:18px;
 }
 
-.vision {
-  background: var(--navy);
-  color: white;
-  text-align: center;
+.value p {
+  color:var(--muted);
+  font-size:14px;
 }
 
-.vision h2 {
-  font-size: 36px;
+/* TECHNOLOGY */
+
+.technology {
+  background:var(--navy);
+  color:white;
+  padding:90px 0;
 }
 
-.vision p {
-  max-width: 750px;
-  margin: auto;
-  color: #cbdcf2;
+.technology .section-title {color:white}
+
+.technology .description {color:#cbdcf2}
+
+.features {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  margin-top:40px;
+}
+
+.feature {
+  border:1px solid rgba(147,197,253,.25);
+  background:rgba(255,255,255,.05);
+  border-radius:12px;
+  padding:20px;
+  color:#e2edff;
+}
+
+.feature strong {
+  color:#8ab8ff;
+  margin-right:10px;
+}
+
+/* CTA */
+
+.cta {
+  text-align:center;
+  padding:90px 0;
 }
 
 .btn {
-  display: inline-block;
-  background: var(--blue);
-  color: white;
-  padding: 14px 26px;
-  border-radius: 8px;
-  font-weight: bold;
-  margin-top: 20px;
+  display:inline-block;
+  background:var(--blue);
+  color:white;
+  padding:14px 25px;
+  border-radius:10px;
+  font-weight:700;
+  margin-top:20px;
 }
+
+/* FOOTER */
 
 footer {
-  background: #041326;
-  color: #b9c8da;
-  padding: 35px 7%;
-  text-align: center;
+  background:var(--dark);
+  color:#b9c8da;
+  padding:55px 0 25px;
 }
 
-footer strong {
-  color: white;
+.footer-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:35px;
 }
+
+footer h3,footer h4 {color:white}
 
 footer a {
-  color: #9fc2ff;
+  display:block;
+  color:#b9c8da;
+  margin:9px 0;
+  font-size:14px;
 }
 
-@media (max-width: 750px) {
-  header {
-    justify-content: space-between;
+.copyright {
+  border-top:1px solid #25364d;
+  margin-top:35px;
+  padding-top:22px;
+  text-align:center;
+  font-size:13px;
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+  .header-inner {
+    min-height:72px;
+    flex-wrap:wrap;
   }
 
-  .logo {
-    font-size: 17px;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
+  .logo {font-size:17px}
+  .menu-toggle {display:block}
 
   nav {
-    display: none;
-    width: 100%;
-    flex-direction: column;
-    gap: 0;
+    display:none;
+    width:100%;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    padding:8px 0 20px;
   }
 
-  nav.open {
-    display: flex;
-  }
+  nav.open {display:flex}
 
   nav a {
-    padding: 12px 5px;
-    border-top: 1px solid #e2e8f0;
+    padding:13px 8px;
+    border-top:1px solid var(--line);
   }
 
-  .hero {
-    padding: 70px 6%;
+  nav .nav-cta {
+    text-align:center;
+    margin-top:10px;
   }
+
+  .hero {padding:75px 0}
 
   .hero h1 {
-    font-size: 36px;
+    font-size:clamp(37px,9vw,52px);
   }
 
-  section {
-    padding: 55px 6%;
+  section.content,
+  .technology,
+  .cta {
+    padding:65px 0;
   }
 
-  .grid,
-  .values {
-    grid-template-columns: 1fr;
+  .story-grid,
+  .cards,
+  .values,
+  .features,
+  .footer-grid {
+    grid-template-columns:1fr;
   }
+
+  .story-grid {gap:25px}
+  .story-panel {padding:30px}
+  .card {padding:28px}
+}
+
+@media(max-width:390px) {
+  .logo {font-size:15px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
 }
 </style>
 </head>
@@ -254,165 +410,349 @@ footer a {
 <body>
 
 <header>
-  <a class="logo" href="index.html">
-    STONEBRIDGE <span>STAFF</span>
-  </a>
+  <div class="container header-inner">
 
-  <button class="menu-toggle"
-          type="button"
-          aria-label="Toggle navigation"
-          aria-expanded="false"
-          aria-controls="main-menu">
-    ☰
-  </button>
+    <a class="logo" href="index.html">
+      STONEBRIDGE <span>STAFF</span>
+    </a>
 
-  <nav id="main-menu" aria-label="Main navigation">
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="index.html#services">Services</a>
-    <a href="index.html#how">How It Works</a>
-    <a href="index.html#contact">Contact</a>
-  </nav>
+    <button class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-menu">
+      ☰
+    </button>
+
+    <nav id="main-menu" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html" aria-current="page">About Us</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#how">How It Works</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="nav-cta" href="index.html#contact">Hire Talent</a>
+    </nav>
+
+  </div>
 </header>
 
 <main>
 
 <section class="hero">
-  <h1>About <span>Stonebridge Staff</span></h1>
-  <p>
-    Building connections between businesses,
-    talented professionals, and opportunities worldwide.
-  </p>
-</section>
-
-<section>
   <div class="container">
-    <h2 class="section-title">Who We Are</h2>
+    <div class="hero-content">
 
-    <p>
-      Stonebridge Staff is an emerging international recruitment
-      and talent-development initiative focused on connecting
-      businesses with skilled professionals across the world.
-    </p>
+      <div class="eyebrow">GET TO KNOW US</div>
 
-    <p>
-      We are developing a modern recruitment platform designed
-      to make talent discovery, hiring, and career development
-      more accessible and efficient.
-    </p>
-  </div>
-</section>
+      <h1>
+        Connecting People.
+        <br>
+        <span>Creating Possibilities.</span>
+      </h1>
 
-<section class="soft">
-  <div class="container">
-    <h2 class="section-title center">Our Mission & Vision</h2>
+      <p>
+        Stonebridge Staff is building a modern global
+        recruitment and talent platform designed to
+        connect skilled professionals with businesses
+        seeking exceptional people.
+      </p>
 
-    <div class="grid">
-      <div class="card">
-        <h3>Our Mission</h3>
-        <p>
-          To connect businesses with suitable professionals
-          while helping individuals discover meaningful
-          career opportunities across international markets.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>Our Vision</h3>
-        <p>
-          To build a globally accessible, technology-driven
-          recruitment platform that makes hiring and
-          professional opportunities more efficient.
-        </p>
-      </div>
     </div>
   </div>
 </section>
 
-<section>
+<section class="content">
+  <div class="container story-grid">
+
+    <div>
+      <div class="label">OUR STORY</div>
+
+      <h2 class="section-title">
+        Why Stonebridge Staff Exists
+      </h2>
+
+      <p class="description">
+        Finding suitable professionals and discovering
+        meaningful career opportunities can be challenging
+        across international markets.
+      </p>
+
+      <p class="description">
+        Stonebridge Staff was created with the ambition
+        to make these connections easier through
+        recruitment services, professional development,
+        and technology.
+      </p>
+
+      <p class="description">
+        We are at an early stage of development,
+        working toward a platform that supports
+        employers and professionals worldwide.
+      </p>
+    </div>
+
+    <div class="story-panel">
+      <h3>Our Purpose</h3>
+
+      <p>
+        To help bridge the gap between global
+        businesses and talented professionals.
+      </p>
+
+      <p>
+        Connecting talent with opportunity
+        is the foundation of our vision.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="content soft">
   <div class="container">
-    <h2 class="section-title center">Our Core Values</h2>
+
+    <div class="center">
+      <div class="label">WHAT GUIDES US</div>
+
+      <h2 class="section-title">
+        Our Mission & Vision
+      </h2>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-number">01</div>
+
+        <h3>Our Mission</h3>
+
+        <p>
+          To connect businesses with suitable
+          professionals while helping individuals
+          discover career opportunities across
+          international markets.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">02</div>
+
+        <h3>Our Vision</h3>
+
+        <p>
+          To build a globally accessible,
+          technology-driven hiring platform
+          that makes recruitment more efficient,
+          transparent, and inclusive.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="content">
+  <div class="container">
+
+    <div class="center">
+      <div class="label">OUR PRINCIPLES</div>
+
+      <h2 class="section-title">
+        Values That Shape Our Future
+      </h2>
+    </div>
 
     <div class="values">
+
       <div class="value">
         <h3>Professionalism</h3>
-        <p>Approaching recruitment with care and responsibility.</p>
+        <p>
+          Approaching recruitment with
+          care and responsibility.
+        </p>
       </div>
 
       <div class="value">
         <h3>Transparency</h3>
-        <p>Encouraging honest and clear communication.</p>
+        <p>
+          Encouraging clear and
+          honest communication.
+        </p>
       </div>
 
       <div class="value">
         <h3>Fairness</h3>
-        <p>Supporting fair access to career opportunities.</p>
+        <p>
+          Supporting fair access
+          to career opportunities.
+        </p>
       </div>
 
       <div class="value">
         <h3>Innovation</h3>
-        <p>Exploring technology that can improve hiring.</p>
+        <p>
+          Exploring technology
+          that improves hiring.
+        </p>
       </div>
+
     </div>
   </div>
 </section>
 
-<section class="vision">
-  <h2>Our Future: AI-Powered Global Hiring</h2>
+<section class="technology">
+  <div class="container">
 
-  <p>
-    Our long-term ambition is to develop an AI-powered
-    hiring platform featuring candidate matching,
-    international talent discovery, interview scheduling,
-    skills verification, employer dashboards,
-    and workforce-management tools.
-  </p>
+    <div class="center">
+      <div class="label" style="color:#8ab8ff">
+        OUR TECHNOLOGY ROADMAP
+      </div>
 
-  <p style="margin-top:20px">
-    These capabilities are part of our future development roadmap.
-  </p>
+      <h2 class="section-title">
+        Building the Future of Global Hiring
+      </h2>
+
+      <p class="description">
+        Our long-term ambition is to develop
+        an AI-powered hiring platform that
+        helps employers and professionals
+        connect more efficiently.
+      </p>
+    </div>
+
+    <div class="features">
+
+      <div class="feature">
+        <strong>01</strong>
+        AI-Assisted Candidate Matching
+      </div>
+
+      <div class="feature">
+        <strong>02</strong>
+        International Talent Discovery
+      </div>
+
+      <div class="feature">
+        <strong>03</strong>
+        Automated Interview Scheduling
+      </div>
+
+      <div class="feature">
+        <strong>04</strong>
+        Skills Verification
+      </div>
+
+      <div class="feature">
+        <strong>05</strong>
+        Employer Recruitment Dashboards
+      </div>
+
+      <div class="feature">
+        <strong>06</strong>
+        Global Workforce Management
+      </div>
+
+    </div>
+
+    <p style="text-align:center;color:#9fb5d2;
+      font-size:13px;margin-top:30px">
+      These capabilities are planned for future development.
+    </p>
+
+  </div>
 </section>
 
-<section class="center">
-  <h2 class="section-title">Connect With Stonebridge Staff</h2>
+<section class="cta">
+  <div class="container">
 
-  <p>
-    Interested in learning more about our recruitment vision?
-    We'd love to hear from you.
-  </p>
+    <div class="label">CONNECT WITH US</div>
 
-  <a class="btn" href="mailto:info@stonebridgestaff.com">
-    Contact Us
-  </a>
+    <h2 class="section-title">
+      Let's Create Better Connections
+    </h2>
+
+    <p class="description" style="margin:auto">
+      Interested in Stonebridge Staff?
+      Contact us to discuss recruitment,
+      professional opportunities, or partnerships.
+    </p>
+
+    <a class="btn" href="mailto:info@stonebridgestaff.com">
+      Contact Stonebridge Staff &rarr;
+    </a>
+
+  </div>
 </section>
 
 </main>
 
 <footer>
-  <strong>STONEBRIDGE STAFF</strong>
-  <p>Connecting Talent. Creating Opportunities.</p>
-  <p>
-    <a href="mailto:info@stonebridgestaff.com">
-      info@stonebridgestaff.com
-    </a>
-  </p>
-  <p>&copy; 2026 Stonebridge Staff. All rights reserved.</p>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <h3>STONEBRIDGE STAFF</h3>
+
+        <p>
+          Connecting Talent.
+          Creating Opportunities.
+        </p>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="index.html#services">Services</a>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:info@stonebridgestaff.com">
+          Email Us
+        </a>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      &copy; 2026 Stonebridge Staff.
+      All rights reserved.
+    </div>
+
+  </div>
 </footer>
 
 <script>
-const menuButton = document.querySelector('.menu-toggle');
-const menu = document.querySelector('#main-menu');
+const menuButton =
+  document.querySelector('.menu-toggle');
+
+const menu =
+  document.querySelector('#main-menu');
 
 menuButton.addEventListener('click', () => {
   const isOpen = menu.classList.toggle('open');
-  menuButton.setAttribute('aria-expanded', String(isOpen));
+
+  menuButton.setAttribute(
+    'aria-expanded',
+    String(isOpen)
+  );
+
+  menuButton.setAttribute(
+    'aria-label',
+    isOpen ? 'Close navigation menu' : 'Open navigation menu'
+  );
+
   menuButton.textContent = isOpen ? '✕' : '☰';
 });
 
 menu.querySelectorAll('a').forEach(link => {
   link.addEventListener('click', () => {
     menu.classList.remove('open');
-    menuButton.setAttribute('aria-expanded', 'false');
+
+    menuButton.setAttribute('aria-expanded','false');
+    menuButton.setAttribute('aria-label','Open navigation menu');
     menuButton.textContent = '☰';
   });
 });
@@ -420,4 +760,3 @@ menu.querySelectorAll('a').forEach(link => {
 
 </body>
 </html>
-
