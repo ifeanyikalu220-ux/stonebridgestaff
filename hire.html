@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hire talent through Stonebridge Staff. Explore international recruitment, remote staffing, and workforce solutions.">
+<meta name="theme-color" content="#071b33">
+
+<title>Hire Talent | Stonebridge Staff</title>
+
+<style>
+:root {
+  --navy:#071b33;
+  --dark:#041326;
+  --blue:#2563eb;
+  --sky:#60a5fa;
+  --text:#26354b;
+  --muted:#64748b;
+  --light:#f5f8ff;
+  --line:#e2e8f0;
+}
+
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:white;
+  line-height:1.65;
+}
+
+a {text-decoration:none}
+button,input,select,textarea {font:inherit}
+
+.container {
+  width:min(1120px,90%);
+  margin:auto;
+}
+
+/* HEADER */
+
+header {
+  background:white;
+  border-bottom:1px solid var(--line);
+  position:relative;
+  z-index:10;
+}
+
+.header-inner {
+  min-height:78px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.logo {
+  color:var(--navy);
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:-.8px;
+  white-space:nowrap;
+}
+
+.logo span {color:var(--blue)}
+
+nav {
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+
+nav a {
+  color:var(--navy);
+  font-size:14px;
+  font-weight:600;
+}
+
+nav a:hover {color:var(--blue)}
+
+.nav-cta {
+  background:var(--blue);
+  color:white;
+  padding:11px 18px;
+  border-radius:9px;
+}
+
+nav .nav-cta {color:white}
+
+.menu-toggle {
+  display:none;
+  background:none;
+  border:0;
+  color:var(--navy);
+  font-size:29px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+  background:
+    radial-gradient(circle at 85% 20%,#1d4e91 0%,transparent 38%),
+    linear-gradient(135deg,#041326,#102f5d);
+  color:white;
+  padding:100px 0;
+}
+
+.eyebrow {
+  display:inline-block;
+  border:1px solid rgba(147,197,253,.4);
+  color:#b9d5ff;
+  background:rgba(255,255,255,.06);
+  border-radius:50px;
+  padding:8px 16px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.hero h1 {
+  font-size:clamp(40px,6vw,68px);
+  letter-spacing:-2px;
+  line-height:1.12;
+  max-width:850px;
+  margin:25px 0;
+}
+
+.hero h1 span {color:#78acff}
+
+.hero p {
+  color:#cbdcf2;
+  max-width:650px;
+  font-size:17px;
+}
+
+.btn {
+  display:inline-block;
+  background:var(--blue);
+  color:white;
+  padding:14px 24px;
+  border-radius:10px;
+  font-weight:700;
+  margin-top:20px;
+}
+
+/* COMMON */
+
+section.content {padding:90px 0}
+
+.label {
+  color:var(--blue);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.section-title {
+  color:var(--navy);
+  font-size:clamp(29px,4vw,43px);
+  line-height:1.2;
+  letter-spacing:-1.2px;
+  margin:14px 0 20px;
+}
+
+.description {
+  color:var(--muted);
+  max-width:700px;
+}
+
+.center {text-align:center}
+
+.center .description {
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.soft {background:var(--light)}
+
+/* SERVICES */
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px;
+  margin-top:45px;
+}
+
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:28px;
+  box-shadow:0 12px 35px rgba(7,27,51,.05);
+}
+
+.card-number {
+  color:var(--blue);
+  font-size:29px;
+  font-weight:900;
+}
+
+.card h3 {
+  color:var(--navy);
+  font-size:19px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* PROCESS */
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:25px;
+  margin-top:45px;
+}
+
+.step-number {
+  color:var(--blue);
+  font-size:36px;
+  font-weight:900;
+}
+
+.step h3 {color:var(--navy)}
+.step p {color:var(--muted);font-size:14px}
+
+/* CONTACT */
+
+.contact-section {
+  background:var(--navy);
+  padding:90px 0;
+  color:white;
+}
+
+.contact-section .section-title {color:white}
+.contact-section .description {color:#cbdcf2}
+
+.contact-box {
+  max-width:760px;
+  margin:40px auto 0;
+  background:white;
+  color:var(--text);
+  border-radius:20px;
+  padding:40px;
+}
+
+.contact-box h3 {
+  color:var(--navy);
+  margin-top:0;
+}
+
+.contact-box p {color:var(--muted)}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.field {margin-bottom:18px}
+
+.field label {
+  display:block;
+  color:var(--navy);
+  font-weight:700;
+  font-size:14px;
+  margin-bottom:8px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width:100%;
+  border:1px solid #d7e0eb;
+  border-radius:9px;
+  padding:13px;
+  color:var(--navy);
+  background:white;
+}
+
+.field textarea {
+  min-height:130px;
+  resize:vertical;
+}
+
+.submit-btn {
+  width:100%;
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:15px;
+  border-radius:10px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.form-note {
+  font-size:13px;
+  margin-top:15px;
+}
+
+/* TRUST */
+
+.trust {
+  padding:85px 0;
+  text-align:center;
+}
+
+.trust p {
+  max-width:700px;
+  margin:auto;
+  color:var(--muted);
+}
+
+/* FOOTER */
+
+footer {
+  background:var(--dark);
+  color:#b9c8da;
+  padding:55px 0 25px;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:35px;
+}
+
+footer h3,footer h4 {color:white}
+
+footer a {
+  display:block;
+  color:#b9c8da;
+  margin:9px 0;
+  font-size:14px;
+}
+
+.copyright {
+  border-top:1px solid #25364d;
+  margin-top:35px;
+  padding-top:22px;
+  text-align:center;
+  font-size:13px;
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+  .header-inner {
+    min-height:72px;
+    flex-wrap:wrap;
+  }
+
+  .logo {font-size:17px}
+  .menu-toggle {display:block}
+
+  nav {
+    display:none;
+    width:100%;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    padding:8px 0 20px;
+  }
+
+  nav.open {display:flex}
+
+  nav a {
+    padding:13px 8px;
+    border-top:1px solid var(--line);
+  }
+
+  nav .nav-cta {
+    text-align:center;
+    margin-top:10px;
+  }
+
+  .hero {padding:75px 0}
+
+  .hero h1 {
+    font-size:clamp(37px,9vw,52px);
+  }
+
+  section.content,
+  .contact-section,
+  .trust {
+    padding:65px 0;
+  }
+
+  .cards,.steps,.footer-grid,
+  .form-grid {
+    grid-template-columns:1fr;
+  }
+
+  .contact-box {padding:27px 20px}
+}
+
+@media(max-width:390px) {
+  .logo {font-size:15px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container header-inner">
+
+    <a class="logo" href="index.html">
+      STONEBRIDGE <span>STAFF</span>
+    </a>
+
+    <button class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-menu">
+      ☰
+    </button>
+
+    <nav id="main-menu" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="jobs.html">Find Jobs</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="nav-cta" href="hire.html" aria-current="page">
+        Hire Talent
+      </a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+
+    <div class="eyebrow">
+      RECRUITMENT & WORKFORCE SOLUTIONS
+    </div>
+
+    <h1>
+      Find the Right Talent.
+      <span>Build a Stronger Team.</span>
+    </h1>
+
+    <p>
+      Stonebridge Staff is developing international
+      recruitment and staffing solutions to help
+      businesses connect with skilled professionals.
+    </p>
+
+    <a class="btn" href="#request-talent">
+      Request Talent &rarr;
+    </a>
+
+  </div>
+</section>
+
+<section class="content">
+  <div class="container">
+
+    <div class="center">
+      <div class="label">OUR SERVICES</div>
+
+      <h2 class="section-title">
+        Recruitment Solutions for Modern Businesses
+      </h2>
+
+      <p class="description">
+        Explore the hiring services Stonebridge Staff
+        is developing for businesses worldwide.
+      </p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-number">01</div>
+        <h3>International Recruitment</h3>
+        <p>
+          Helping employers discover suitable
+          professionals across international markets.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">02</div>
+        <h3>Remote Staffing</h3>
+        <p>
+          Supporting businesses seeking
+          remote professionals.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">03</div>
+        <h3>Permanent Hiring</h3>
+        <p>
+          Connecting businesses with candidates
+          for long-term employment opportunities.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">04</div>
+        <h3>Contract Staffing</h3>
+        <p>
+          Exploring flexible recruitment
+          options for project-based work.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="content soft">
+  <div class="container">
+
+    <div class="center">
+      <div class="label">OUR APPROACH</div>
+
+      <h2 class="section-title">
+        How Our Recruitment Process Works
+      </h2>
+
+      <p class="description">
+        Our planned process focuses on understanding
+        employer needs and identifying suitable talent.
+      </p>
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-number">01</div>
+        <h3>Share Requirements</h3>
+        <p>
+          Tell us about your company,
+          vacancy, and hiring needs.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">02</div>
+        <h3>Review</h3>
+        <p>
+          We review the recruitment request
+          and clarify important requirements.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">03</div>
+        <h3>Discover Talent</h3>
+        <p>
+          Identify suitable candidates
+          based on skills and experience.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">04</div>
+        <h3>Coordinate Hiring</h3>
+        <p>
+          Support interviews and
+          recruitment communication.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="request-talent">
+  <div class="container">
+
+    <div class="center">
+      <div class="label" style="color:#8ab8ff">
+        EMPLOYER INQUIRIES
+      </div>
+
+      <h2 class="section-title">
+        Tell Us About Your Hiring Needs
+      </h2>
+
+      <p class="description">
+        Complete the details below to prepare
+        an email inquiry to Stonebridge Staff.
+      </p>
+    </div>
+
+    <div class="contact-box">
+
+      <h3>Request Recruitment Assistance</h3>
+
+      <p>
+        This form opens your email application
+        with your recruitment details.
+        It does not submit information to a database.
+      </p>
+
+      <form id="talent-form">
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="company">Company Name *</label>
+            <input id="company" required maxlength="100">
+          </div>
+
+          <div class="field">
+            <label for="contact-name">Contact Name *</label>
+            <input id="contact-name" required maxlength="100">
+          </div>
+
+          <div class="field">
+            <label for="email">Business Email *</label>
+            <input id="email" type="email" required>
+          </div>
+
+          <div class="field">
+            <label for="country">Country *</label>
+            <input id="country" required maxlength="80">
+          </div>
+
+          <div class="field">
+            <label for="job-title">Job Title *</label>
+            <input id="job-title" required maxlength="120">
+          </div>
+
+          <div class="field">
+            <label for="positions">Number of Positions *</label>
+            <input id="positions" type="number" min="1" max="10000" required>
+          </div>
+
+          <div class="field">
+            <label for="work-type">Work Arrangement</label>
+            <select id="work-type">
+              <option>Remote</option>
+              <option>Hybrid</option>
+              <option>On-site</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="timeline">Hiring Timeline</label>
+            <select id="timeline">
+              <option>As soon as possible</option>
+              <option>Within 30 days</option>
+              <option>Within 60 days</option>
+              <option>Flexible</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="field">
+          <label for="requirements">Job Requirements *</label>
+          <textarea id="requirements" required maxlength="3000"
+            placeholder="Describe the role, skills, and experience required."></textarea>
+        </div>
+
+        <button class="submit-btn" type="submit">
+          Prepare Recruitment Email
+        </button>
+
+        <p class="form-note">
+          Your email application will open.
+          Review the message and tap Send to submit your inquiry.
+          Do not include sensitive personal information.
+        </p>
+
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="container">
+
+    <div class="label">OUR COMMITMENT</div>
+
+    <h2 class="section-title">
+      Recruitment Built on Trust
+    </h2>
+
+    <p>
+      Stonebridge Staff aims to develop transparent,
+      responsible recruitment practices that respect
+      employers and candidates.
+    </p>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <h3>STONEBRIDGE STAFF</h3>
+        <p>Connecting Talent. Creating Opportunities.</p>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="jobs.html">Find Jobs</a>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:info@stonebridgestaff.com">
+          Email Us
+        </a>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      &copy; 2026 Stonebridge Staff.
+      All rights reserved.
+    </div>
+
+  </div>
+</footer>
+
+<script>
+const menuButton = document.querySelector('.menu-toggle');
+const menu = document.querySelector('#main-menu');
+
+menuButton.addEventListener('click', () => {
+  const isOpen = menu.classList.toggle('open');
+
+  menuButton.setAttribute('aria-expanded', String(isOpen));
+  menuButton.setAttribute(
+    'aria-label',
+    isOpen ? 'Close navigation menu' : 'Open navigation menu'
+  );
+
+  menuButton.textContent = isOpen ? '✕' : '☰';
+});
+
+menu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    menu.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Open navigation menu');
+    menuButton.textContent = '☰';
+  });
+});
+
+const talentForm = document.querySelector('#talent-form');
+
+talentForm.addEventListener('submit', event => {
+  event.preventDefault();
+
+  if (!talentForm.reportValidity()) return;
+
+  const get = id => document.getElementById(id).value.trim();
+
+  const subject = 'Recruitment Inquiry - ' + get('company');
+
+  const body = [
+    'Company: ' + get('company'),
+    'Contact: ' + get('contact-name'),
+    'Email: ' + get('email'),
+    'Country: ' + get('country'),
+    'Job Title: ' + get('job-title'),
+    'Positions: ' + get('positions'),
+    'Work Arrangement: ' + get('work-type'),
+    'Hiring Timeline: ' + get('timeline'),
+    '',
+    'Requirements:',
+    get('requirements')
+  ].join('\n');
+
+  const mailto = 'mailto:info@stonebridgestaff.com'
+    + '?subject=' + encodeURIComponent(subject)
+    + '&body=' + encodeURIComponent(body);
+
+  window.location.href = mailto;
+});
+</script>
+
+</body>
+</html>
