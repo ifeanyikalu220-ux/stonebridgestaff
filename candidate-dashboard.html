@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Candidate Dashboard | Stonebridge Staff</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7fc;
+  color: #071b33;
+}
+
+header {
+  background: #071b33;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+
+.logo {
+  color: white;
+  font-size: 21px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #60a5fa;
+}
+
+.hero {
+  background: linear-gradient(135deg,#071b33,#174785);
+  padding: 50px 20px 90px;
+  text-align: center;
+  color: white;
+}
+
+.hero h1 {
+  font-size: 34px;
+}
+
+.hero p {
+  color: #d4e4ff;
+  line-height: 1.7;
+}
+
+.container {
+  max-width: 800px;
+  margin: -50px auto 60px;
+  padding: 0 18px;
+  position: relative;
+}
+
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.1);
+  margin-bottom: 25px;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 18px 0 8px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 15px 22px;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:disabled {
+  background: #94a3b8;
+}
+
+.logout {
+  background: #071b33;
+}
+
+.message {
+  background: #eff6ff;
+  color: #1e40af;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 20px;
+  overflow-wrap: anywhere;
+}
+
+.account-email {
+  overflow-wrap: anywhere;
+}
+
+footer {
+  background: #041326;
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+
+footer a {
+  color: #93c5fd;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media(max-width:600px) {
+  .card {
+    padding: 24px 18px;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    STONEBRIDGE <span>STAFF</span>
+  </a>
+</header>
+
+<section class="hero">
+  <h1>Candidate Dashboard</h1>
+  <p>Build your professional profile and manage your career information.</p>
+</section>
+
+<main class="container">
+
+  <div class="card" id="loading-panel">
+    <p>Checking your account...</p>
+  </div>
+
+  <div class="card" id="login-panel" hidden>
+    <h2>Sign In Required</h2>
+    <p>Please sign in to access your dashboard.</p>
+    <a href="login.html">Go to Login</a>
+  </div>
+
+  <div id="dashboard" hidden>
+
+    <div class="card">
+
+      <h2>👤 My Account</h2>
+
+      <p class="account-email" id="user-email"></p>
+
+      <button type="button" class="logout" id="logout-button">
+        Sign Out
+      </button>
+
+    </div>
+
+    <div class="card">
+
+      <h2>Professional Profile</h2>
+
+      <p>Complete your details to prepare your candidate profile.</p>
+
+      <form id="profile-form">
+
+        <label for="full-name">Full Name</label>
+        <input
+          type="text"
+          id="full-name"
+          maxlength="100"
+          autocomplete="name"
+          required
+        >
+
+        <label for="country">Country</label>
+        <input
+          type="text"
+          id="country"
+          maxlength="100"
+          required
+        >
+
+        <label for="professional-title">
+          Professional Title
+        </label>
+        <input
+          type="text"
+          id="professional-title"
+          maxlength="120"
+          placeholder="e.g. Software Developer"
+        >
+
+        <label for="skills">Professional Skills</label>
+        <textarea
+          id="skills"
+          maxlength="3000"
+          placeholder="List your professional skills"
+        ></textarea>
+
+        <label for="experience">Work Experience</label>
+        <textarea
+          id="experience"
+          maxlength="5000"
+          placeholder="Describe your experience"
+        ></textarea>
+
+        <label for="education">Education</label>
+        <textarea
+          id="education"
+          maxlength="3000"
+          placeholder="Your qualifications"
+        ></textarea>
+
+        <label for="job-type">Preferred Job Type</label>
+
+        <select id="job-type">
+          <option value="">Select an option</option>
+          <option value="Full-time">Full-time</option>
+          <option value="Part-time">Part-time</option>
+          <option value="Contract">Contract</option>
+          <option value="Remote">Remote</option>
+          <option value="Internship">Internship</option>
+        </select>
+
+        <button type="submit" id="save-button">
+          Save My Profile
+        </button>
+
+      </form>
+
+      <div
+        class="message"
+        id="profile-message"
+        role="status"
+        aria-live="polite"
+      >
+        Your professional information will appear here.
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  <strong>STONEBRIDGE STAFF</strong>
+  <p>Connecting Talent. Creating Opportunities.</p>
+  <a href="index.html">Back to Homepage</a>
+</footer>
+
+<script type="module">
+
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const supabase = createClient(
+  'https://wjwludjiyazvsbgqigsp.supabase.co',
+  'sb_publishable_vllIGSjxqd0egFfe62nhfw_7vx-8LbV'
+);
+
+const loadingPanel =
+  document.getElementById('loading-panel');
+
+const loginPanel =
+  document.getElementById('login-panel');
+
+const dashboard =
+  document.getElementById('dashboard');
+
+const profileForm =
+  document.getElementById('profile-form');
+
+const profileMessage =
+  document.getElementById('profile-message');
+
+const saveButton =
+  document.getElementById('save-button');
+
+let currentUser = null;
+
+function field(id) {
+  return document.getElementById(id);
+}
+
+// CHECK AUTHENTICATION
+
+async function initializeDashboard() {
+
+  try {
+    const { data, error } =
+      await supabase.auth.getUser();
+
+    if (error || !data.user) {
+      loginPanel.hidden = false;
+      return;
+    }
+
+    currentUser = data.user;
+
+    field('user-email').textContent =
+      'Signed in as: ' + currentUser.email;
+
+    dashboard.hidden = false;
+
+    await loadProfile();
+
+  } catch (error) {
+    loginPanel.hidden = false;
+
+  } finally {
+    loadingPanel.hidden = true;
+  }
+}
+
+// LOAD SAVED PROFILE
+
+async function loadProfile() {
+
+  const { data, error } = await supabase
+    .from('candidate_profiles')
+    .select('*')
+    .eq('id', currentUser.id)
+    .maybeSingle();
+
+  if (error) {
+    profileMessage.textContent =
+      'Unable to load profile: ' + error.message;
+    return;
+  }
+
+  if (!data) {
+    profileMessage.textContent =
+      'No profile saved yet. Complete the form below.';
+    return;
+  }
+
+  field('full-name').value =
+    data.full_name || '';
+
+  field('country').value =
+    data.country || '';
+
+  field('professional-title').value =
+    data.professional_title || '';
+
+  field('skills').value =
+    data.skills || '';
+
+  field('experience').value =
+    data.experience || '';
+
+  field('education').value =
+    data.education || '';
+
+  field('job-type').value =
+    data.preferred_job_type || '';
+
+  profileMessage.textContent =
+    'Your saved profile has been loaded.';
+}
+
+// SAVE PROFILE
+
+profileForm.addEventListener('submit', async (event) => {
+
+  event.preventDefault();
+
+  if (!currentUser) return;
+
+  saveButton.disabled = true;
+
+  profileMessage.textContent =
+    'Saving your profile...';
+
+  const profile = {
+    id: currentUser.id,
+    full_name: field('full-name').value.trim(),
+    country: field('country').value.trim(),
+    professional_title:
+      field('professional-title').value.trim(),
+    skills: field('skills').value.trim(),
+    experience: field('experience').value.trim(),
+    education: field('education').value.trim(),
+    preferred_job_type: field('job-type').value
+  };
+
+  try {
+
+    const { error } = await supabase
+      .from('candidate_profiles')
+      .upsert(profile, { onConflict: 'id' });
+
+    if (error) throw error;
+
+    profileMessage.textContent =
+      'Your professional profile was saved successfully!';
+
+  } catch (error) {
+
+    profileMessage.textContent =
+      'Unable to save profile: ' + error.message;
+
+  } finally {
+    saveButton.disabled = false;
+  }
+
+});
+
+// SIGN OUT
+
+field('logout-button').addEventListener('click', async () => {
+
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    profileMessage.textContent =
+      'Unable to sign out. Please try again.';
+    return;
+  }
+
+  window.location.replace('login.html');
+
+});
+
+initializeDashboard();
+
+</script>
+
+</body>
+</html>
