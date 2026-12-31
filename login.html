@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Login | Stonebridge Staff</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7fc;
+  color: #071b33;
+}
+
+header {
+  background: #071b33;
+  padding: 22px;
+  text-align: center;
+}
+
+.logo {
+  color: white;
+  font-size: 22px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #60a5fa;
+}
+
+.hero {
+  background: linear-gradient(135deg,#071b33,#174785);
+  padding: 65px 20px 110px;
+  text-align: center;
+  color: white;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #d4e4ff;
+  line-height: 1.7;
+}
+
+.login-container {
+  max-width: 480px;
+  margin: -65px auto 70px;
+  padding: 0 20px;
+  position: relative;
+}
+
+.login-box {
+  background: white;
+  padding: 35px 25px;
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.12);
+}
+
+.login-box h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 22px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 16px;
+}
+
+input:focus {
+  outline: 2px solid #60a5fa;
+}
+
+button {
+  width: 100%;
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #94a3b8;
+}
+
+.message {
+  margin-top: 20px;
+  padding: 14px;
+  background: #eff6ff;
+  border-radius: 9px;
+  color: #1e40af;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.links {
+  text-align: center;
+  margin-top: 25px;
+  line-height: 2;
+}
+
+.links a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+footer {
+  background: #041326;
+  color: #cbd5e1;
+  padding: 30px;
+  text-align: center;
+}
+
+footer a {
+  color: #93c5fd;
+}
+
+[hidden] {
+  display: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    STONEBRIDGE <span>STAFF</span>
+  </a>
+</header>
+
+<main>
+
+<section class="hero">
+  <h1>Welcome Back</h1>
+  <p>
+    Sign in to your Stonebridge Staff account.
+  </p>
+</section>
+
+<section class="login-container">
+
+  <div class="login-box">
+
+    <h2>Account Login</h2>
+
+    <form id="login-form">
+
+      <label for="email">Email Address</label>
+
+      <input
+        type="email"
+        id="email"
+        autocomplete="email"
+        required
+      >
+
+      <label for="password">Password</label>
+
+      <input
+        type="password"
+        id="password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button type="submit" id="login-button">
+        Sign In
+      </button>
+
+    </form>
+
+    <div id="account-panel" hidden>
+      <p id="account-email"></p>
+
+      <button type="button" id="logout-button">
+        Sign Out
+      </button>
+    </div>
+
+    <div
+      class="message"
+      id="login-message"
+      role="status"
+      aria-live="polite"
+    >
+      Enter your registered email and password.
+    </div>
+
+    <div class="links">
+      <p>
+        Don't have an account?
+        <a href="register.html">Create Account</a>
+      </p>
+
+      <p>
+        <a href="index.html">Back to Homepage</a>
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <strong>STONEBRIDGE STAFF</strong>
+  <p>Connecting Talent. Creating Opportunities.</p>
+  <a href="index.html">Home</a>
+</footer>
+
+<script type="module">
+
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+// SUPABASE CONNECTION
+
+const supabase = createClient(
+  'https://wjwludjiyazvsbgqigsp.supabase.co',
+  'sb_publishable_vllIGSjxqd0egFfe62nhfw_7vx-8LbV'
+);
+
+// PAGE ELEMENTS
+
+const loginForm =
+  document.getElementById('login-form');
+
+const loginButton =
+  document.getElementById('login-button');
+
+const loginMessage =
+  document.getElementById('login-message');
+
+const accountPanel =
+  document.getElementById('account-panel');
+
+const accountEmail =
+  document.getElementById('account-email');
+
+const logoutButton =
+  document.getElementById('logout-button');
+
+// DISPLAY ACCOUNT STATE
+
+function showAccount(user) {
+  loginForm.hidden = true;
+  accountPanel.hidden = false;
+
+  accountEmail.textContent =
+    'Signed in as: ' + (user.email || 'Account');
+
+  loginMessage.textContent =
+    'You are signed in successfully.';
+}
+
+function showLogin() {
+  accountPanel.hidden = true;
+  loginForm.hidden = false;
+}
+
+// LOGIN
+
+loginForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const email =
+    document.getElementById('email').value.trim();
+
+  const password =
+    document.getElementById('password').value;
+
+  loginButton.disabled = true;
+
+  loginMessage.textContent = 'Signing in...';
+
+  try {
+
+    const { data, error } =
+      await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) throw error;
+
+    if (!data.user) {
+      throw new Error('Unable to sign in.');
+    }
+
+    showAccount(data.user);
+
+  } catch (error) {
+
+    loginMessage.textContent =
+      'Sign in failed. Check your email, password, and email verification status.';
+
+  } finally {
+    loginButton.disabled = false;
+  }
+
+});
+
+// LOGOUT
+
+logoutButton.addEventListener('click', async () => {
+
+  logoutButton.disabled = true;
+
+  const { error } = await supabase.auth.signOut();
+
+  logoutButton.disabled = false;
+
+  if (error) {
+    loginMessage.textContent =
+      'Unable to sign out. Please try again.';
+    return;
+  }
+
+  showLogin();
+  loginForm.reset();
+
+  loginMessage.textContent =
+    'You have signed out successfully.';
+
+});
+
+// CHECK EXISTING SESSION
+
+async function checkSession() {
+
+  const { data, error } =
+    await supabase.auth.getUser();
+
+  if (!error && data.user) {
+    showAccount(data.user);
+  }
+
+}
+
+checkSession();
+
+</script>
+
+</body>
+</html>
