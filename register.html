@@ -700,8 +700,11 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   // Keep registration closed until testing.
-  if (registerButton.disabled) return;
-
+  if (registerButton.disabled) {
+  console.log('Registration is currently disabled');
+  return;
+  }
+  
   const fullName =
     document.getElementById('full-name').value.trim();
 
