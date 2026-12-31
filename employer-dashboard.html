@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Employer Dashboard | Stonebridge Staff</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7fc;
+  color: #071b33;
+}
+
+header {
+  background: #071b33;
+  padding: 22px;
+  text-align: center;
+}
+
+.logo {
+  color: white;
+  font-size: 21px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #60a5fa;
+}
+
+.hero {
+  background: linear-gradient(135deg,#071b33,#174785);
+  padding: 55px 20px 100px;
+  color: white;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #d4e4ff;
+  line-height: 1.7;
+}
+
+.container {
+  max-width: 850px;
+  margin: -55px auto 70px;
+  padding: 0 18px;
+  position: relative;
+}
+
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 30px;
+  margin-bottom: 25px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.1);
+}
+
+h2 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin: 18px 0 8px;
+  font-weight: bold;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 15px 22px;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:disabled {
+  background: #94a3b8;
+}
+
+.logout {
+  background: #071b33;
+}
+
+.status {
+  display: inline-block;
+  background: #fff7ed;
+  color: #9a3412;
+  padding: 10px 15px;
+  border-radius: 25px;
+  font-weight: bold;
+}
+
+.message {
+  background: #eff6ff;
+  color: #1e40af;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 20px;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  background: #041326;
+  color: white;
+  padding: 30px;
+  text-align: center;
+}
+
+footer a {
+  color: #93c5fd;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media(max-width:600px) {
+  .card {
+    padding: 24px 18px;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    STONEBRIDGE <span>STAFF</span>
+  </a>
+</header>
+
+<section class="hero">
+  <h1>Employer Dashboard</h1>
+  <p>Manage your company profile and recruitment journey.</p>
+</section>
+
+<main class="container">
+
+  <div class="card" id="loading-panel">
+    Checking your account...
+  </div>
+
+  <div class="card" id="login-panel" hidden>
+    <h2>Sign In Required</h2>
+    <p>Please sign in to access your employer dashboard.</p>
+    <a href="login.html">Go to Login</a>
+  </div>
+
+  <div class="card" id="access-panel" hidden>
+    <h2>Employer Account Required</h2>
+    <p>
+      This dashboard is intended for employer accounts.
+      Your account is not currently identified as an employer.
+    </p>
+    <a href="index.html">Return to Homepage</a>
+  </div>
+
+  <div id="dashboard" hidden>
+
+    <div class="card">
+
+      <h2>🏢 My Employer Account</h2>
+
+      <p id="user-email"></p>
+
+      <p>
+        Verification Status:
+        <span class="status" id="verification-status">
+          Pending
+        </span>
+      </p>
+
+      <p>
+        Company verification is managed by
+        Stonebridge Staff administrators.
+      </p>
+
+      <button
+        type="button"
+        class="logout"
+        id="logout-button">
+        Sign Out
+      </button>
+
+    </div>
+
+    <div class="card">
+
+      <h2>Company Profile</h2>
+
+      <p>Complete your company information below.</p>
+
+      <form id="employer-form">
+
+        <label for="contact-name">
+          Contact Person
+        </label>
+
+        <input
+          type="text"
+          id="contact-name"
+          maxlength="100"
+          required
+        >
+
+        <label for="company-name">
+          Company Name
+        </label>
+
+        <input
+          type="text"
+          id="company-name"
+          maxlength="150"
+          required
+        >
+
+        <label for="company-country">
+          Company Country
+        </label>
+
+        <input
+          type="text"
+          id="company-country"
+          maxlength="100"
+          required
+        >
+
+        <label for="company-website">
+          Company Website
+        </label>
+
+        <input
+          type="url"
+          id="company-website"
+          placeholder="https://example.com"
+          maxlength="300"
+        >
+
+        <label for="industry">
+          Industry
+        </label>
+
+        <input
+          type="text"
+          id="industry"
+          placeholder="e.g. Technology"
+          maxlength="120"
+        >
+
+        <label for="company-description">
+          Company Description
+        </label>
+
+        <textarea
+          id="company-description"
+          maxlength="5000"
+          placeholder="Tell us about your company"
+        ></textarea>
+
+        <button type="submit" id="save-button">
+          Save Company Profile
+        </button>
+
+      </form>
+
+      <div
+        class="message"
+        id="employer-message"
+        role="status"
+        aria-live="polite"
+      >
+        Your company information will appear here.
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <h2>💼 Recruitment Management</h2>
+
+      <p>
+        Job posting, recruitment requests, and
+        application management are being developed.
+      </p>
+
+      <p>
+        These features will become available
+        after the required security and employer
+        verification checks.
+      </p>
+
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  <strong>STONEBRIDGE STAFF</strong>
+  <p>Connecting Talent. Creating Opportunities.</p>
+  <a href="index.html">Back to Homepage</a>
+</footer>
+
+<script type="module">
+
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const supabase = createClient(
+  'https://wjwludjiyazvsbgqigsp.supabase.co',
+  'sb_publishable_vllIGSjxqd0egFfe62nhfw_7vx-8LbV'
+);
+
+const loadingPanel =
+  document.getElementById('loading-panel');
+
+const loginPanel =
+  document.getElementById('login-panel');
+
+const accessPanel =
+  document.getElementById('access-panel');
+
+const dashboard =
+  document.getElementById('dashboard');
+
+const employerForm =
+  document.getElementById('employer-form');
+
+const employerMessage =
+  document.getElementById('employer-message');
+
+const saveButton =
+  document.getElementById('save-button');
+
+let currentUser = null;
+let existingProfile = false;
+
+function field(id) {
+  return document.getElementById(id);
+}
+
+// CHECK AUTHENTICATION
+
+async function initializeDashboard() {
+
+  try {
+
+    const { data, error } =
+      await supabase.auth.getUser();
+
+    if (error || !data.user) {
+      loginPanel.hidden = false;
+      return;
+    }
+
+    currentUser = data.user;
+
+    // This is a temporary interface check.
+    // Database role enforcement is still required.
+    if (
+      currentUser.user_metadata?.account_type !==
+      'employer'
+    ) {
+      accessPanel.hidden = false;
+      return;
+    }
+
+    field('user-email').textContent =
+      'Signed in as: ' + currentUser.email;
+
+    dashboard.hidden = false;
+
+    await loadEmployerProfile();
+
+  } catch (error) {
+
+    loginPanel.hidden = false;
+
+  } finally {
+
+    loadingPanel.hidden = true;
+
+  }
+}
+
+// LOAD EMPLOYER PROFILE
+
+async function loadEmployerProfile() {
+
+  const { data, error } = await supabase
+    .from('employer_profiles')
+    .select('*')
+    .eq('id', currentUser.id)
+    .maybeSingle();
+
+  if (error) {
+
+    employerMessage.textContent =
+      'Unable to load profile: ' + error.message;
+
+    return;
+  }
+
+  if (!data) {
+
+    existingProfile = false;
+
+    employerMessage.textContent =
+      'No company profile saved yet.';
+
+    return;
+  }
+
+  existingProfile = true;
+
+  field('contact-name').value =
+    data.contact_name || '';
+
+  field('company-name').value =
+    data.company_name || '';
+
+  field('company-country').value =
+    data.company_country || '';
+
+  field('company-website').value =
+    data.company_website || '';
+
+  field('industry').value =
+    data.industry || '';
+
+  field('company-description').value =
+    data.company_description || '';
+
+  field('verification-status').textContent =
+    data.verification_status || 'pending';
+
+  employerMessage.textContent =
+    'Your saved company profile has been loaded.';
+}
+
+// SAVE EMPLOYER PROFILE
+
+employerForm.addEventListener('submit', async (event) => {
+
+  event.preventDefault();
+
+  if (!currentUser) return;
+
+  if (!employerForm.reportValidity()) return;
+
+  saveButton.disabled = true;
+
+  employerMessage.textContent =
+    'Saving your company profile...';
+
+  const profile = {
+
+    contact_name:
+      field('contact-name').value.trim(),
+
+    company_name:
+      field('company-name').value.trim(),
+
+    company_country:
+      field('company-country').value.trim(),
+
+    company_website:
+      field('company-website').value.trim(),
+
+    industry:
+      field('industry').value.trim(),
+
+    company_description:
+      field('company-description').value.trim()
+
+  };
+
+  try {
+
+    let result;
+
+    if (existingProfile) {
+
+      result = await supabase
+        .from('employer_profiles')
+        .update(profile)
+        .eq('id', currentUser.id);
+
+    } else {
+
+      result = await supabase
+        .from('employer_profiles')
+        .insert({
+          id: currentUser.id,
+          ...profile,
+          verification_status: 'pending'
+        });
+
+    }
+
+    if (result.error) throw result.error;
+
+    existingProfile = true;
+
+    employerMessage.textContent =
+      'Your company profile was saved successfully!';
+
+    await loadEmployerProfile();
+
+  } catch (error) {
+
+    employerMessage.textContent =
+      'Unable to save profile: ' + error.message;
+
+  } finally {
+
+    saveButton.disabled = false;
+
+  }
+
+});
+
+// SIGN OUT
+
+field('logout-button').addEventListener('click', async () => {
+
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+
+    employerMessage.textContent =
+      'Unable to sign out. Please try again.';
+
+    return;
+  }
+
+  window.location.replace('login.html');
+
+});
+
+initializeDashboard();
+
+</script>
+
+</body>
+</html>
